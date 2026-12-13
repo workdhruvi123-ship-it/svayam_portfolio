@@ -110,6 +110,7 @@
   let current = "All", shown = PAGE;
 
   function renderFilters() {
+    if (!filters) return;
     filters.hidden = videos.length === 0;
     filters.innerHTML = ["All", ...cats].map((c) => {
       const n = c === "All" ? videos.length : videos.filter((v) => v.cat === c).length;
@@ -151,12 +152,12 @@
     renderGrid();
   }
 
-  filters.addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) setFilter(b.dataset.f); });
+  if (filters) filters.addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) setFilter(b.dataset.f); });
   moreWrap.addEventListener("click", (e) => { if (e.target.id === "moreBtn") { shown += PAGE; renderGrid(); } });
   grid.addEventListener("click", (e) => { const b = e.target.closest(".card"); if (b) openVideo(videos[+b.dataset.i]); });
   $("credits").addEventListener("click", (e) => {
     const b = e.target.closest(".cr"); if (!b) return;
-    setFilter(cats.includes(b.dataset.cat) ? b.dataset.cat : "All");
+    if (filters) setFilter(cats.includes(b.dataset.cat) ? b.dataset.cat : "All");
     $("work").scrollIntoView();
   });
 
@@ -269,6 +270,8 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   menuBtn.addEventListener("click", () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
   links.addEventListener("click", (e) => { if (e.target.tagName === "A") { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+  menuBtn.addEventListener("click", () => { const o = links.classList.toggle("open"); nav.classList.toggle("menu-open", o); menuBtn.setAttribute("aria-expanded", o); });
+  links.addEventListener("click", (e) => { if (e.target.tagName === "A") { links.classList.remove("open"); nav.classList.remove("menu-open"); menuBtn.setAttribute("aria-expanded", "false"); } });
 
   const revealObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("in"); revealObs.unobserve(en.target); }
