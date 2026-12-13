@@ -103,21 +103,7 @@
   const once = words.map((w) => `<span>${esc(w)}</span><i></i>`).join("");
   $("stripTrack").innerHTML = once + once;
 
-  /* ---------- Filters + grid ---------- */
-  const grid = $("grid"), filters = $("filters"), moreWrap = $("moreWrap");
-  const cats = ORDER.filter((c) => videos.some((v) => v.cat === c))
-    .concat([...new Set(videos.map((v) => v.cat))].filter((c) => !ORDER.includes(c)));
-  let current = "All", shown = PAGE;
-
-  function renderFilters() {
-    if (!filters) return;
-    filters.hidden = videos.length === 0;
-    filters.innerHTML = ["All", ...cats].map((c) => {
-      const n = c === "All" ? videos.length : videos.filter((v) => v.cat === c).length;
-      return `<button role="tab" data-f="${esc(c)}" aria-selected="${c === current}">${esc(c)}<span class="c">${n}</span></button>`;
-    }).join("");
-  }
-
+  /* ---------- Service video drawers ---------- */
   const ph = '<span class="ph"><svg viewBox="0 0 120 120"><use href="#mark"/></svg></span>';
   function card(v, i) {
     const idx = videos.indexOf(v);
@@ -129,36 +115,40 @@
       <div class="meta"><b>${esc(v.title)}</b><span>${esc(v.cat)}</span></div></button>`;
   }
 
-  function renderGrid() {
-    if (!videos.length) {
-      grid.innerHTML = `<div class="empty"><b>New films coming soon</b><p>Fresh wedding, event and brand videos are being edited right now. Meanwhile, see the latest work on <a href="${esc(S.instagram || "#")}" target="_blank" rel="noopener">Instagram</a>.</p></div>`;
-      moreWrap.innerHTML = "";
-      return;
+  const credits = $("credits");
+  const serviceRows = [...credits.querySelectorAll(".cr")];
+  serviceRows.forEach((btn) => {
+    const cat = normCat(btn.dataset.cat);
+    const list = videos.filter((v) => v.cat === cat);
+    btn.setAttribute("aria-expanded", "false");
+    if (list.length) {
+      const b = btn.querySelector("b");
+      if (b) b.insertAdjacentHTML("beforeend", `<em class="cr-count">${list.length} ${list.length === 1 ? "video" : "videos"}</em>`);
     }
-    const list = current === "All" ? videos : videos.filter((v) => v.cat === current);
-    if (!list.length) {
-      grid.innerHTML = `<div class="empty"><b>Coming soon</b><p>${esc(current)} videos will be added here shortly.</p></div>`;
-      moreWrap.innerHTML = "";
-      return;
+    const panel = document.createElement("div");
+    panel.className = "cr-panel";
+    panel.hidden = true;
+    panel.innerHTML = list.length
+      ? `<div class="grid">${list.map(card).join("")}</div>`
+      : `<div class="empty"><b>${esc(cat)} coming soon</b><p>${esc(cat)} videos will be added here shortly. Meanwhile, see the latest work on <a href="${esc(S.instagram || "#")}" target="_blank" rel="noopener">Instagram</a>.</p></div>`;
+    btn.after(panel);
+  });
+
+  credits.addEventListener("click", (e) => {
+    const cardBtn = e.target.closest(".card");
+    if (cardBtn) { openVideo(videos[+cardBtn.dataset.i]); return; }
+    const row = e.target.closest(".cr");
+    if (!row) return;
+    const panel = row.nextElementSibling;
+    const willOpen = row.getAttribute("aria-expanded") !== "true";
+    serviceRows.forEach((r) => {
+      r.setAttribute("aria-expanded", "false");
+      if (r.nextElementSibling && r.nextElementSibling.classList.contains("cr-panel")) r.nextElementSibling.hidden = true;
+    });
+    if (willOpen && panel && panel.classList.contains("cr-panel")) {
+      row.setAttribute("aria-expanded", "true");
+      panel.hidden = false;
     }
-    grid.innerHTML = list.slice(0, shown).map(card).join("");
-    moreWrap.innerHTML = list.length > shown ? `<button class="btn ghost" id="moreBtn">Show more (${list.length - shown})</button>` : "";
-  }
-
-  function setFilter(c) {
-    current = c === "All" || cats.includes(c) ? c : "All";
-    shown = PAGE;
-    renderFilters();
-    renderGrid();
-  }
-
-  if (filters) filters.addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) setFilter(b.dataset.f); });
-  moreWrap.addEventListener("click", (e) => { if (e.target.id === "moreBtn") { shown += PAGE; renderGrid(); } });
-  grid.addEventListener("click", (e) => { const b = e.target.closest(".card"); if (b) openVideo(videos[+b.dataset.i]); });
-  $("credits").addEventListener("click", (e) => {
-    const b = e.target.closest(".cr"); if (!b) return;
-    if (filters) setFilter(cats.includes(b.dataset.cat) ? b.dataset.cat : "All");
-    $("work").scrollIntoView();
   });
 
   /* ---------- Events reel ---------- */
@@ -223,7 +213,7 @@
   $("lbClose").addEventListener("click", closeVideo);
   lb.addEventListener("click", (e) => { if (e.target === lb) closeVideo(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeVideo(); });
-  $("showreelBtn").addEventListener("click", () => { if (featured) openVideo(featured); else $("work").scrollIntoView(); });
+  $("showreelBtn").addEventListener("click", () => { if (featured) openVideo(featured); else $("services").scrollIntoView(); });
 
   /* ---------- Contact ---------- */
   const phone = digits(S.phone), wa = intl(S.whatsapp || S.phone);
@@ -298,6 +288,4 @@
     requestAnimationFrame(tick);
   }
   if (!reduce) requestAnimationFrame(tick);
-
-  setFilter("All");
 }
