@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="gu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinemergent – Website Guide (Gujarati)</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f3ebdd;
+      color: #1a1510;
+      font: 17px/1.7 system-ui, Segoe UI, Arial, sans-serif
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 18px 80px
+    }
+
+    h1 {
+      font: 600 36px/1.15 Georgia, serif;
+      margin: 0 0 6px
+    }
+
+    h2 {
+      font: 600 26px/1.2 Georgia, serif;
+      margin: 44px 0 10px;
+      padding-top: 18px;
+      border-top: 2px solid #b0774a
+    }
+
+    h3 {
+      margin: 26px 0 6px;
+      font-size: 19px
+    }
+
+    .sub {
+      color: #6b5a48;
+      margin: 0 0 20px
+    }
+
+    ol li,
+    ul li {
+      margin-bottom: 8px
+    }
+
+    code,
+    pre {
+      font-family: Consolas, Menlo, monospace;
+      background: #1a1510;
+      color: #f3ebdd;
+      border-radius: 6px
+    }
+
+    code {
+      padding: 2px 6px;
+      font-size: 15px
+    }
+
+    pre {
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .box {
+      background: #fff8ee;
+      border: 1px solid #e0cfb4;
+      border-left: 5px solid #b0774a;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0
+    }
+
+    .warn {
+      border-left-color: #c0392b
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 10px 0;
+      font-size: 15px
+    }
+
+    td,
+    th {
+      border: 1px solid #e0cfb4;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #efe3cf
+    }
+
+    b.k {
+      background: #1a1510;
+      color: #f3ebdd;
+      padding: 1px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+      white-space: nowrap
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <h1>Cinemergent Website – Sikhvado</h1>
+    <p class="sub">Website GitHub par kevi rite mukvi, ane tamara YouTube videos website par kevi rite dekhay – badhu
+      step by step.</p>
+
+    <div class="box"><b>Tamari website ni files:</b>
+      <table>
+        <tr>
+          <th>File</th>
+          <th>Shu che</th>
+          <th>Badalvani?</th>
+        </tr>
+        <tr>
+          <td><code>index.html</code>, <code>style.css</code>, <code>script.js</code></td>
+          <td>Website nu design ane kaam</td>
+          <td>Na</td>
+        </tr>
+        <tr>
+          <td><b><code>videos.js</code></b></td>
+          <td><b>Tamaro "database"</b> – badha videos, phone, WhatsApp, Instagram, email</td>
+          <td><b>Ha – fakt aa j</b></td>
+        </tr>
+        <tr>
+          <td><code>admin.html</code></td>
+          <td>Video Manager – form thi video umervano page</td>
+          <td>Na</td>
+        </tr>
+        <tr>
+          <td><code>SIKHVADO-GUIDE.html</code></td>
+          <td>Aa guide</td>
+          <td>Na (upload karvani jarur nathi)</td>
+        </tr>
+      </table>
+    </div>
+
+    <h2>Part 1 – Website GitHub par live karo (fakt ek j vaar)</h2>
+    <ol>
+      <li><b>github.com</b> kholo → <b class="k">Sign up</b> → <code>Cinemergent8866@gmail.com</code> thi account
+        banavo. <b>Username yaad rakho</b> (jem ke <code>cinemergent</code>).</li>
+      <li>Upar jamni baju <b class="k">+</b> → <b class="k">New repository</b>.
+        <ul>
+          <li>Repository name: <code>cinemergent</code></li>
+          <li><b>Public</b> select karo (Private ma free website nahi bane)</li>
+          <li><b class="k">Create repository</b> dabavo.</li>
+        </ul>
+      </li>
+      <li>Navi page par vadli link <b>"uploading an existing file"</b> par click karo.</li>
+      <li>Folder kholo ane andar ni badhi files + <code>thumbs</code> folder select karo:<br>
+        <code>index.html</code> <code>style.css</code> <code>script.js</code> <code>videos.js</code>
+        <code>admin.html</code> <code>.nojekyll</code> <code>thumbs/</code><br>
+        ane GitHub page par <b>drag &amp; drop</b> karo → niche lilu <b class="k">Commit changes</b> dabavo.
+      </li>
+      <li>Repository ma upar <b class="k">Settings</b> → dabi baju <b class="k">Pages</b>.
+        <ul>
+          <li>Source: <b>Deploy from a branch</b></li>
+          <li>Branch: <b>main</b> ane <b>/ (root)</b> → <b class="k">Save</b></li>
+        </ul>
+      </li>
+      <li>2–3 minute rah juo, page refresh karo. Upar tamaro link aavse:<br>
+        <code>https://TAMARU-USERNAME.github.io/cinemergent/</code><br>
+        Aa j tamari <b>website no link</b> che – Instagram bio, WhatsApp status, visiting card par muko.
+      </li>
+    </ol>
+
+    <h2>Part 2 – YouTube video nu link kevi rite levu</h2>
+    <ol>
+      <li>YouTube par tamaro video kholo.</li>
+      <li>Video niche <b class="k">Share</b> → <b class="k">Copy</b>. Link aavu hase:
+        <code>https://youtu.be/AbCdEfGhIjK</code></li>
+    </ol>
+    <div class="box warn">Video <b>Public</b> athva <b>Unlisted</b> hovo joie. <b>Private</b> video website par nahi
+      chale.<br>
+      YouTube Studio → video → Details → niche <b>"Allow embedding"</b> ON hovu joie (default ON j hoy che).</div>
+
+    <h2>Part 3 – Video website par mukvo (EASY rasto: Video Manager) ⭐</h2>
+    <p>Website live thai jay pachhi aa link kholo (mobile ke computer):</p>
+    <pre>https://TAMARU-USERNAME.github.io/cinemergent/admin.html</pre>
+    <p><b>Aa link ne bookmark kari do.</b> Aa page fakt tamara mate che, website par kyay dekhato nathi.</p>
+    <ol>
+      <li><b>Step 1 – Navo video umero:</b> YouTube link paste karo → video nu naam lakho → Category select karo → <b
+          class="k">+ Video umero</b>.<br>
+        Link barabar hase to thumbnail photo dekhase ✓.</li>
+      <li><b>Step 2 – List:</b> ↑ ↓ thi order badlo, ★ dabavo to e video <b>Showreel</b> bane (website ni pehli screen
+        par background ma chale), ✕ thi video kadhi nakho.</li>
+      <li><b>Step 3 – Live karo:</b>
+        <ul>
+          <li>Pehli vaar tamaru <b>GitHub username</b> lakho (pachhi yaad rahe che).</li>
+          <li><b class="k">Copy</b> dabavo.</li>
+          <li><b class="k">GitHub par videos.js kholo</b> dabavo → GitHub login hoy to edit page khulse.</li>
+          <li>Juna lakhan par click → <b class="k">Ctrl + A</b> (mobile ma long-press → Select all) → <b class="k">Ctrl
+              + V</b> / Paste.</li>
+          <li>Upar jamni baju lilu <b class="k">Commit changes…</b> → fari <b class="k">Commit changes</b>.</li>
+        </ul>
+      </li>
+      <li><b>1–2 minute</b> pachhi website kholo (refresh karo) – navo video tya hase! 🎬</li>
+    </ol>
+
+    <div class="box"><b>Website par video kevi rite dekhay che?</b><br>
+      Tame <code>videos.js</code> ma link muko → GitHub website ne fari banave (1–2 min) → website automatic YouTube
+      mathi thumbnail photo le che, category pramane filter button banave che, ane click karo to video website ni andar
+      j play thay che. Shorts link (<code>/shorts/</code>) hoy to ubho (vertical) player khule che.</div>
+
+    <h2>Part 4 – Bijo rasto: GitHub ma sidhu lakhvu</h2>
+    <ol>
+      <li>GitHub → tamaru <code>cinemergent</code> repository → <code>videos.js</code> par click.</li>
+      <li>Jamni baju upar <b class="k">✏️ pencil (Edit)</b>.</li>
+      <li><code>const VIDEOS = [</code> ni niche aavi line umero:</li>
+    </ol>
+    <pre>  { title: "Kumbh Ghado – Patel Family", link: "https://youtu.be/AbCdEfGhIjK", category: "Events" },</pre>
+    <ol start="4">
+      <li><b class="k">Commit changes</b> → 1–2 minute ma website update.</li>
+    </ol>
+    <div class="box warn"><b>Dhyan rakho:</b>
+      <ul>
+        <li>Line ni sharuat ma <code>//</code> <b>na</b> hovu joie (<code>//</code> vali line chhupi rahe che – e fakt
+          example che).</li>
+        <li>Line na ante <b>comma <code>,</code></b> jaruri che.</li>
+        <li>Title ane link <b>double quotes <code>" "</code></b> ni andar.</li>
+        <li>Category aa 6 mathi j: <code>"Films"</code> <code>"Reels"</code> <code>"Brand Ads"</code>
+          <code>"Commercials"</code> <code>"Events"</code> <code>"Visuals"</code><br>(Lagna, Kumbh Ghado, Sagai – badha
+          mate <code>"Events"</code>)</li>
+        <li>Showreel mate line ma <code>, featured: true</code> umero (fakt ek video ma).</li>
+      </ul>
+    </div>
+
+    <h2>Part 5 – Phone / WhatsApp / Instagram badalvu</h2>
+    <p>Video Manager ma <b>"Phone, WhatsApp, Instagram badalva"</b> kholo, number badlo, pachhi Step 3 (Copy → GitHub →
+      Paste → Commit). Athva <code>videos.js</code> ma upar <code>phone: "9016450869"</code> badlo.</p>
+
+    <h2>Kai bhool thai jay to?</h2>
+    <ul>
+      <li>Website par videos na dekhay → <code>videos.js</code> ma comma <code>,</code> ke quote <code>"</code> rahi
+        gayu hase. Video Manager thi fari Copy-Paste karo – e hamesha sachu banave che.</li>
+      <li>GitHub ma <code>videos.js</code> → <b>History</b> ma juni badhi versions che – kai pan kayam mate tuti jatu
+        nathi.</li>
+      <li>Website juni dekhay → 2 minute rah juo, pachhi <b>Ctrl + Shift + R</b> (mobile: browser refresh).</li>
+    </ul>
+
+  </div>
+</body>
+
+</html>

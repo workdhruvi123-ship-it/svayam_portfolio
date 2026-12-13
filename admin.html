@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="gu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cinemergent – Video Manager</title>
+  <meta name="claude:search"
+    content="Video manager for a videographer portfolio site. The owner pastes YouTube links with a title and category, reorders or deletes them, edits contact details, then copies the generated data file to update the website on GitHub. Dark panel with cream and copper accents and Gujarati help text.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /*
+VOICE: calm tool, simple Gujarati help next to every step
+IDEA: an editor's bin – a list of clips you add, order and export
+PICTURE: the live clip list with thumbnails is the main thing
+COLOUR and TYPE: same brand black, cream and copper; Montserrat, Cormorant titles
+LAYOUT: one column steps 1-2-3 on phone, two columns above 960px
+*/
+    :root {
+      --bg: #0b0a08;
+      --card: #16130f;
+      --line: #2d271f;
+      --cream: #f3ebdd;
+      --muted: #b6aa97;
+      --cu: #b0774a;
+      --cu2: #e9c29b;
+      --grad: linear-gradient(135deg, #e9c29b, #b0774a 55%, #6e4124);
+      --ok: #6fcf97;
+      --bad: #ff7a6b;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font: 16px/1.55 Montserrat, system-ui, sans-serif
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 18px max(4vw, 16px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    header h1 {
+      font: 600 28px/1.1 "Cormorant Garamond", serif;
+      margin: 0
+    }
+
+    header h1 span {
+      color: var(--cu2)
+    }
+
+    header a {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px max(4vw, 16px) 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px
+    }
+
+    .box h2 {
+      font: 600 26px/1.1 "Cormorant Garamond", serif;
+      margin: 0 0 4px;
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .box h2 i {
+      font-style: normal;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #1a120b;
+      display: grid;
+      place-items: center;
+      font: 600 15px Montserrat, sans-serif;
+      flex: none
+    }
+
+    .help {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 16px
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cu2);
+      margin-bottom: 14px
+    }
+
+    input,
+    select {
+      width: 100%;
+      font: 16px Montserrat, sans-serif;
+      color: var(--cream);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      min-height: 46px
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--cu)
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cream);
+      font-weight: 500
+    }
+
+    .check input {
+      width: 22px;
+      height: 22px;
+      min-height: 0
+    }
+
+    button,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cream);
+      font: 600 14px Montserrat, sans-serif;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    button:hover,
+    .btn:hover {
+      border-color: var(--cu)
+    }
+
+    .primary {
+      background: var(--grad);
+      color: #1a120b;
+      border: 0
+    }
+
+    .full {
+      width: 100%
+    }
+
+    .status {
+      font-size: 14px;
+      margin: 8px 0 0;
+      min-height: 1.4em
+    }
+
+    .status.ok {
+      color: var(--ok)
+    }
+
+    .status.bad {
+      color: var(--bad)
+    }
+
+    .preview {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: -4px 0 14px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .preview[hidden] {
+      display: none
+    }
+
+    .preview img {
+      width: 120px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #000
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px
+    }
+
+    .item.feat {
+      border-color: var(--cu)
+    }
+
+    .item img {
+      width: 96px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #221c15
+    }
+
+    .item b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.3;
+      overflow-wrap: anywhere
+    }
+
+    .item small {
+      color: var(--cu2);
+      font-size: 12px
+    }
+
+    .item .tools {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    .item .tools button {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 15px
+    }
+
+    .item .tools .del:hover {
+      border-color: var(--bad);
+      color: var(--bad)
+    }
+
+    .item .tools .star.on {
+      background: var(--cu);
+      color: #1a120b;
+      border-color: var(--cu)
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 26px;
+      border: 1px dashed var(--line);
+      border-radius: 12px
+    }
+
+    textarea {
+      width: 100%;
+      height: 220px;
+      font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+      color: var(--cream);
+      background: #050403;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      resize: vertical
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px
+    }
+
+    ol.steps {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    ol.steps li {
+      margin-bottom: 6px
+    }
+
+    ol.steps b {
+      color: var(--cream)
+    }
+
+    .span2 {
+      grid-column: 1/-1
+    }
+
+    details {
+      margin-top: 10px
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--cu2);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 0
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cu2);
+      outline-offset: 2px
+    }
+
+    @media (max-width:960px) {
+      main {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    @media (max-width:520px) {
+      .row {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .item {
+        grid-template-columns: 72px minmax(0, 1fr)
+      }
+
+      .item img {
+        width: 72px
+      }
+
+      .item .tools {
+        grid-column: 1/-1;
+        justify-content: flex-start
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Cinemergent <span>Video Manager</span></h1>
+    <a href="index.html">← Website jovo</a>
+  </header>
+
+  <main>
+    <section class="box">
+      <h2><i>1</i>Navo video umero</h2>
+      <p class="help">YouTube athva Instagram par video/reel kholo → <b>Share</b> → <b>Copy</b>. Pachhi link ahiya paste
+        karo.</p>
+      <form id="addForm" novalidate>
+        <label>YouTube ke Instagram link<input id="aLink"
+            placeholder="https://www.instagram.com/reel/... athva https://youtu.be/..." inputmode="url"
+            autocomplete="off"></label>
+        <div class="preview" id="aPrev" hidden><img id="aImg" alt="" onerror="this.style.visibility='hidden'"
+            onload="this.style.visibility='visible'"><span id="aPrevTxt"></span></div>
+        <label>Video nu naam (title)<input id="aTitle" placeholder="Jem ke: Kumbh Ghado – Patel Family"
+            autocomplete="off"></label>
+        <div class="row">
+          <label>Category
+            <select id="aCat">
+              <option>Events</option>
+              <option>Films</option>
+              <option>Reels</option>
+              <option>Brand Ads</option>
+              <option>Commercials</option>
+              <option>Visuals</option>
+            </select>
+          </label>
+          <label>Kya mukvo?
+            <select id="aPos">
+              <option value="top">Sauthi upar (navo pehlo)</option>
+              <option value="bottom">Sauthi niche</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="aFeat"> Aa video ne Showreel banavo (website ni pehli screen par
+          chalse)</label>
+        <button class="primary full" type="submit">+ Video umero</button>
+        <p class="status" id="aStatus" role="status"></p>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2><i>2</i>Tamara videos (<span id="count">0</span>)</h2>
+      <p class="help">↑ ↓ thi order badlo, ★ = Showreel, ✕ = kadhi nakho. Badhu aa browser ma save rahe che.</p>
+      <ul class="list" id="list"></ul>
+      <details>
+        <summary>Phone, WhatsApp, Instagram badalva</summary>
+        <div class="row">
+          <label>Phone<input id="sPhone" inputmode="tel"></label>
+          <label>WhatsApp<input id="sWa" inputmode="tel"></label>
+        </div>
+        <label>Email<input id="sEmail" inputmode="email"></label>
+        <label>Instagram link<input id="sIg" inputmode="url"></label>
+        <label>YouTube channel link (optional)<input id="sYt" inputmode="url"></label>
+      </details>
+      <div class="actions"><button type="button" id="resetBtn">Website valu list fari load karo</button></div>
+    </section>
+
+    <section class="box span2">
+      <h2><i>3</i>Website par live karo</h2>
+      <ol class="steps">
+        <li>Niche <b>"Copy"</b> button dabavo.</li>
+        <li><b>"GitHub par videos.js kholo"</b> dabavo (pehli vaar niche tamaru GitHub username lakho).</li>
+        <li>GitHub ma juna lakhan par click → <b>Ctrl+A</b> (mobile: Select all) → <b>Paste</b>.</li>
+        <li>Upar jamni baju <b>Commit changes</b> → fari <b>Commit changes</b>. 1–2 minute ma website update!</li>
+      </ol>
+      <div class="row">
+        <label>GitHub username<input id="ghUser" placeholder="jem ke: cinemergent" autocomplete="off"></label>
+        <label>Repository name<input id="ghRepo" value="cinemergent" autocomplete="off"></label>
+      </div>
+      <textarea id="out" readonly aria-label="videos.js file content"></textarea>
+      <div class="actions">
+        <button class="primary" type="button" id="copyBtn">Copy</button>
+        <a class="btn" id="ghLink" target="_blank" rel="noopener">GitHub par videos.js kholo ↗</a>
+        <button type="button" id="dlBtn">videos.js download karo</button>
+      </div>
+      <p class="status" id="oStatus" role="status"></p>
+    </section>
+  </main>
+
+  <script src="videos.js"></script>
+  <script>
+    {
+      const $ = (id) => document.getElementById(id);
+      const KEY = "cnm-admin-v1";
+      const CATS = ["Films", "Reels", "Brand Ads", "Commercials", "Events", "Visuals"];
+      const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+      const ytId = (u) => { u = String(u || "").trim(); const m = u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u) ? u : null); };
+      const igId = (u) => { u = String(u || "").trim(); const m = u.match(/instagram\.com\/(?:reel|reels|p|tv|share)\/([A-Za-z0-9_-]+)/i); return m ? m[1] : null; };
+      const videoKey = (u) => ytId(u) || igId(u);
+
+      const live = {
+        site: Object.assign({ name: "Cinemergent", owner: "Svayam Vadher", city: "Surat, Gujarat", phone: "", whatsapp: "", email: "", instagram: "", youtube: "" }, typeof SITE === "object" ? SITE : {}),
+        videos: (typeof VIDEOS !== "undefined" && Array.isArray(VIDEOS) ? VIDEOS : []).filter(v => v && videoKey(v.link || v.url)).map(v => ({ title: String(v.title || ""), link: String(v.link || v.url), category: (CATS.find(c => c.toLowerCase() === String(v.category || "").trim().toLowerCase()) || "Events"), thumb: String(v.thumb || ""), featured: !!v.featured }))
+      };
+      let state = ls.get(KEY) || JSON.parse(JSON.stringify(live));
+      const gh = ls.get(KEY + "-gh") || { user: "", repo: "cinemergent" };
+
+      const q = (s) => JSON.stringify(String(s ?? ""));
+      function build() {
+        const s = state.site;
+        const lines = state.videos.map(v => `  { title: ${q(v.title)}, link: ${q(v.link)}, category: ${q(v.category)}${v.thumb ? `, thumb: ${q(v.thumb)}` : ""}${v.featured ? ", featured: true" : ""} },`);
+        return `/* =====================================================================
+   CINEMERGENT  –  AA EK J FILE MA BADHU CHANGE KARVANU CHE
+   (Video add karvo, phone number, Instagram, email – badhu ahiya)
+   Easy rasto: website-link/admin.html kholo, tya thi video umero ane Copy karo.
+   ===================================================================== */
+
+/* ---------- 1) TAMARI DETAILS ---------- */
+const SITE = {
+  name: ${q(s.name)},
+  owner: ${q(s.owner)},
+  city: ${q(s.city)},
+
+  // Phone number: 10 digit lakho, quotes " " ni andar. Example: "9876543210"
+  phone: ${q(s.phone)},
+
+  // WhatsApp number (mostly phone jevo j)
+  whatsapp: ${q(s.whatsapp)},
+
+  email: ${q(s.email)},
+  instagram: ${q(s.instagram)},
+
+  // YouTube channel link hoy to ahiya muko, nahi to "" rehva do
+  youtube: ${q(s.youtube)}
+};
+
+/* ---------- 2) VIDEOS ----------
+   Ek line = ek video. Line na ante comma ( , ) jaruri che.
+   Category: "Films"  "Reels"  "Brand Ads"  "Commercials"  "Events"  "Visuals"
+   featured: true  = Showreel video (fakt ek ma lakho).
+   Sauthi upar ni line = website par pehlo video.
+
+   Example (// vali line website par nathi dekhati):
+   // { title: "Wedding Highlight", link: "https://youtu.be/XXXXXXXXXXX", category: "Events" },
+------------------------------------------------------------------------ */
+
+const VIDEOS = [
+
+${lines.join("\n")}${lines.length ? "\n" : ""}
+];
+`;
+      }
+
+      function save() { ls.set(KEY, state); render(); }
+
+      function render() {
+        $("count").textContent = state.videos.length;
+        $("list").innerHTML = state.videos.length ? state.videos.map((v, i) => {
+          const id = ytId(v.link);
+          const src = v.thumb || (id ? `https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg` : "");
+          return `<li class="item${v.featured ? " feat" : ""}">
+        <img alt="" loading="lazy" src="${esc(src)}" onerror="this.style.visibility='hidden'">
+        <div><b>${esc(v.title || "(naam nathi)")}</b><small>${esc(v.category)}${igId(v.link) ? " · Instagram" : (/\/shorts\//.test(v.link) ? " · Shorts" : "")}${v.featured ? " · ★ Showreel" : ""}</small></div>
+        <div class="tools">
+          <button data-a="up" data-i="${i}" aria-label="Upar" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button data-a="down" data-i="${i}" aria-label="Niche" ${i === state.videos.length - 1 ? "disabled" : ""}>↓</button>
+          <button data-a="star" data-i="${i}" class="star${v.featured ? " on" : ""}" aria-label="Showreel">★</button>
+          <button data-a="del" data-i="${i}" class="del" aria-label="Kadhi nakho">✕</button>
+        </div></li>`;
+        }).join("") : `<li class="empty">Haju koi video nathi. Upar thi pehlo video umero.</li>`;
+        $("out").value = build();
+        const s = state.site;
+        $("sPhone").value = s.phone; $("sWa").value = s.whatsapp; $("sEmail").value = s.email; $("sIg").value = s.instagram; $("sYt").value = s.youtube;
+        const u = gh.user.trim(), r = (gh.repo || "cinemergent").trim();
+        const l = $("ghLink");
+        if (u) { l.href = `https://github.com/${encodeURIComponent(u)}/${encodeURIComponent(r)}/edit/main/videos.js`; l.removeAttribute("aria-disabled"); l.style.opacity = 1; }
+        else { l.removeAttribute("href"); l.setAttribute("aria-disabled", "true"); l.style.opacity = .5; }
+      }
+
+      // add form
+      const aLink = $("aLink"), aPrev = $("aPrev");
+      aLink.addEventListener("input", () => {
+        const id = ytId(aLink.value), ig = igId(aLink.value);
+        aPrev.hidden = !aLink.value.trim();
+        if (id) { $("aImg").src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`; $("aImg").hidden = false; $("aPrevTxt").textContent = "✓ YouTube link barabar che"; $("aPrevTxt").style.color = "var(--ok)"; if (/\/shorts\//.test(aLink.value)) $("aCat").value = "Reels"; }
+        else if (ig) { $("aImg").hidden = true; $("aPrevTxt").textContent = "✓ Instagram link barabar che"; $("aPrevTxt").style.color = "var(--ok)"; if (/\/reel/i.test(aLink.value)) $("aCat").value = "Reels"; }
+        else { $("aImg").hidden = true; $("aPrevTxt").textContent = "YouTube ke Instagram link barabar nathi lagtu – fari copy karo"; $("aPrevTxt").style.color = "var(--bad)"; }
+      });
+      $("addForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const st = $("aStatus"), link = aLink.value.trim(), title = $("aTitle").value.trim();
+        st.className = "status bad";
+        if (!videoKey(link)) { st.textContent = "YouTube ke Instagram link barabar nathi."; aLink.focus(); return; }
+        if (!title) { st.textContent = "Video nu naam lakho."; $("aTitle").focus(); return; }
+        if (state.videos.some(v => videoKey(v.link) === videoKey(link))) { st.textContent = "Aa video pehle thi list ma che."; return; }
+        const v = { title, link, category: $("aCat").value, featured: $("aFeat").checked };
+        if (v.featured) state.videos.forEach(x => x.featured = false);
+        if ($("aPos").value === "top") state.videos.unshift(v); else state.videos.push(v);
+        save();
+        st.className = "status ok"; st.textContent = "✓ Umerai gayo! Have niche Step 3 karo.";
+        aLink.value = ""; $("aTitle").value = ""; $("aFeat").checked = false; aPrev.hidden = true;
+      });
+
+      $("list").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-a]"); if (!b) return;
+        const i = +b.dataset.i, V = state.videos;
+        if (b.dataset.a === "up" && i > 0) [V[i - 1], V[i]] = [V[i], V[i - 1]];
+        if (b.dataset.a === "down" && i < V.length - 1) [V[i + 1], V[i]] = [V[i], V[i + 1]];
+        if (b.dataset.a === "star") { const on = !V[i].featured; V.forEach(x => x.featured = false); V[i].featured = on; }
+        if (b.dataset.a === "del") V.splice(i, 1);
+        save();
+      });
+
+      [["sPhone", "phone"], ["sWa", "whatsapp"], ["sEmail", "email"], ["sIg", "instagram"], ["sYt", "youtube"]].forEach(([id, k]) =>
+        $(id).addEventListener("change", () => { state.site[k] = $(id).value.trim(); save(); }));
+
+      $("resetBtn").addEventListener("click", () => {
+        const b = $("resetBtn");
+        if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Pakku? Fari dabavo"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "Website valu list fari load karo"; }, 4000); return; }
+        state = JSON.parse(JSON.stringify(live)); b.dataset.sure = ""; b.textContent = "Website valu list fari load karo"; save();
+      });
+
+      $("ghUser").value = gh.user; $("ghRepo").value = gh.repo;
+      ["ghUser", "ghRepo"].forEach(id => $(id).addEventListener("input", () => { gh.user = $("ghUser").value.trim(); gh.repo = $("ghRepo").value.trim() || "cinemergent"; ls.set(KEY + "-gh", gh); render(); }));
+      $("ghLink").addEventListener("click", (e) => { if (!gh.user) { e.preventDefault(); $("oStatus").className = "status bad"; $("oStatus").textContent = "Pehla GitHub username lakho."; $("ghUser").focus(); } });
+
+      $("copyBtn").addEventListener("click", async () => {
+        const st = $("oStatus"), t = $("out");
+        try { await navigator.clipboard.writeText(t.value); st.className = "status ok"; st.textContent = "✓ Copy thai gayu! Have GitHub ma paste karo."; }
+        catch (err) { t.focus(); t.select(); st.className = "status bad"; st.textContent = "Badhu select thai gayu che – Ctrl+C (mobile: Copy) dabavo."; }
+      });
+      $("dlBtn").addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([$("out").value], { type: "text/javascript" }));
+        a.download = "videos.js"; document.body.append(a); a.click(); a.remove();
+        $("oStatus").className = "status ok"; $("oStatus").textContent = "✓ videos.js download thai. GitHub ma 'Add file → Upload files' thi upload kari shako.";
+      });
+
+      render();
+    }
+  </script>
+</body>
+
+</html>
